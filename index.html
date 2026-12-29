@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ColourPop Studio — Kids Online Colouring Book</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fff9ec;
+      --bg-sky: #e8f6ff;
+      --card: #ffffff;
+      --ink: #24304c;
+      --ink-soft: #5c6b89;
+      --pink: #ff5fa2;
+      --orange: #ff8f32;
+      --yellow: #ffd43b;
+      --green: #2ed573;
+      --blue: #2d9cff;
+      --purple: #8c52ff;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-soft: 0 8px 24px rgba(36, 48, 76, 0.1);
+      --shadow-pop: 0 5px 0 rgba(36, 48, 76, 0.14);
+      --font-title: 'Fredoka', 'Nunito', system-ui, sans-serif;
+      --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255, 212, 59, 0.28), transparent 36%),
+        radial-gradient(circle at 90% 14%, rgba(255, 95, 162, 0.22), transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(45, 156, 255, 0.22), transparent 45%),
+        var(--bg-cream);
+    }
+
+    body.editor-open {
+      overflow: hidden;
+    }
+
+    /* ================= HOME HEADER ================= */
+    .home-header {
+      background: linear-gradient(135deg, #2d9cff 0%, #8c52ff 55%, #ff5fa2 100%);
+      color: #fff;
+      padding: 18px 16px 26px;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      box-shadow: 0 10px 28px rgba(45, 156, 255, 0.28);
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.16);
+    }
+
+    .brand h1 {
+      font-family: var(--font-title);
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 700;
+      line-height: 1.05;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.14);
+    }
+
+    .brand p {
+      font-size: 13px;
+      opacity: 0.92;
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 16px;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      background: #ffd43b;
+      color: #24304c;
+      font-family: var(--font-title);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #d99c00;
+      transition: transform 0.1s ease, filter 0.12s ease;
+    }
+
+    .play-btn:hover { filter: brightness(1.05); }
+    .play-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #d99c00; }
+
+    .play-btn.alt {
+      background: #ffffff;
+      color: #5b21b6;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    .hero-sub {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .hero-sub h2 {
+      font-family: var(--font-title);
+      font-size: clamp(20px, 3.6vw, 30px);
+      margin-bottom: 6px;
+    }
+
+    .hero-sub p {
+      font-size: 15px;
+      opacity: 0.95;
+      font-weight: 600;
+    }
+
+    /* ================= HOME CONTENT ================= */
+    .home-main {
+      padding: 20px 16px 48px;
+    }
+
+    .section-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 2px solid rgba(36, 48, 76, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-title {
+      font-family: var(--font-title);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    /* Category Pills */
+    .cat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 2px solid #e2e8f0;
+      background: #fff;
+      color: var(--ink);
+      font-family: var(--font-title);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(36, 48, 76, 0.08);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .cat-pill:hover { transform: translateY(-2px); border-color: var(--blue); }
+    .cat-pill.active {
+      background: linear-gradient(135deg, #2d9cff, #8c52ff);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 0 rgba(67, 56, 202, 0.35);
+    }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px;
+    }
+
+    .art-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      border: 3px solid #edf2f7;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 0 rgba(36, 48, 76, 0.08);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .art-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--pink);
+    }
+
+    .art-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #fff;
+      border-bottom: 2px dashed #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      overflow: hidden;
+    }
+
+    .art-thumb svg, .art-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .art-info {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .art-cat {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--purple);
+    }
+
+    .art-name {
+      font-family: var(--font-title);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    /* Tips Grid */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .tip-box {
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      border: 2px solid #f1f5f9;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .tip-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--bg-sky);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .tip-box h4 {
+      font-family: var(--font-title);
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .tip-box p {
+      font-size: 13px;
+      color: var(--ink-soft);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    /* ================= FULLSCREEN COLOURING EDITOR ================= */
+    #editor-view {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      background: #e9f3ff;
+    }
+
+    #editor-view.open {
+      display: flex;
+    }
+
+    .editor-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 12px;
+      background: linear-gradient(90deg, #2d9cff, #7c3aed);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(36, 48, 76, 0.2);
+      z-index: 10;
+    }
+
+    .editor-top-left, .editor-top-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .editor-title {
+      font-family: var(--font-title);
+      font-size: 17px;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+
+    .ed-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-family: var(--font-title);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.12s ease, transform 0.08s ease;
+    }
+
+    .ed-btn:hover { background: rgba(255, 255, 255, 0.3); }
+    .ed-btn:active { transform: scale(0.95); }
+    .ed-btn.save { background: #2ed573; border-color: #fff; color: #0f3d21; font-weight: 700; }
+    .ed-btn.warn { background: #ff6b6b; border-color: #fff; }
+    .ed-btn.active-peek { background: #ffd43b; color: #24304c; border-color: #fff; }
+
+    /* Workspace body */
+    .editor-body {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Tools Sidebar */
+    .tools-panel {
+      width: 248px;
+      flex-shrink: 0;
+      background: #ffffff;
+      border-right: 3px solid #dbeafe;
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-label {
+      font-family: var(--font-title);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .tool-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 60px;
+      border-radius: 14px;
+      border: 3px solid #e2e8f0;
+      background: #f8fafc;
+      color: var(--ink);
+      font-family: var(--font-title);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .tool-btn span.ico { font-size: 22px; line-height: 1; }
+    .tool-btn:hover { border-color: var(--blue); }
+    .tool-btn.active {
+      border-color: var(--blue);
+      background: #e0f2fe;
+      color: #0369a1;
+      box-shadow: 0 3px 0 #7dd3fc;
+    }
+
+    /* Palette */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 3px solid rgba(36, 48, 76, 0.12);
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.12s ease;
+    }
+
+    .swatch:hover { transform: scale(1.08); }
+    .swatch.active {
+      border-color: #24304c;
+      transform: scale(1.1);
+      box-shadow: 0 0 0 2px #fff inset;
+    }
+
+    .custom-color-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .custom-color-row input[type="color"] {
+      width: 38px;
+      height: 30px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    /* Size slider */
+    .size-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .size-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--purple);
+      cursor: pointer;
+    }
+
+    .size-preview-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .size-dot {
+      border-radius: 50%;
+      background: #ff5fa2;
+    }
+
+    /* Zoom bar */
+    .zoom-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .mini-btn {
+      min-height: 36px;
+      border-radius: 10px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      color: var(--ink);
+      font-family: var(--font-title);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-btn:hover { border-color: var(--blue); background: #eff6ff; }
+
+    /* Canvas Stage */
+    .canvas-stage {
+      flex: 1;
+      position: relative;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background:
+        radial-gradient(circle, rgba(45, 156, 255, 0.14) 1px, transparent 1px),
+        #eaf4ff;
+      background-size: 22px 22px;
+      touch-action: none;
+    }
+
+    .canvas-frame {
+      position: relative;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 12px 34px rgba(36, 48, 76, 0.18);
+      border: 4px solid #ffffff;
+      transform-origin: center center;
+      flex-shrink: 0;
+      overflow: hidden;
+      cursor: crosshair;
+    }
+
+    #paint-canvas, #line-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    #line-canvas {
+      pointer-events: none;
+    }
+
+    /* Confirm Modal & Toast */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+    }
+    .modal-bg.open { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 24px 20px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.28);
+      border: 4px solid #ffd43b;
+    }
+
+    .modal-card h3 {
+      font-family: var(--font-title);
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #24304c;
+      color: #fff;
+      font-family: var(--font-title);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 250;
+    }
+
+    /* Hidden upload input */
+    #upload-input { display: none; }
+
+    /* Responsive Mobile Editor Layout */
+    @media (max-width: 780px) {
+      .editor-body {
+        flex-direction: column-reverse;
+      }
+
+      .tools-panel {
+        width: 100%;
+        max-height: 36vh;
+        border-right: none;
+        border-top: 3px solid #dbeafe;
+        padding: 10px;
+        gap: 10px;
+      }
+
+      .tool-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .tool-btn {
+        min-height: 50px;
+        font-size: 11px;
+      }
+
+      .swatch-grid {
+        grid-template-columns: repeat(10, 1fr);
+        gap: 4px;
+      }
+
+      .editor-title {
+        display: none;
+      }
+
+      .ed-btn .lbl-hide { display: none; }
+    }
+
+    /* Print styling */
+    @media print {
+      body * { visibility: hidden; }
+      #print-img, #print-img * { visibility: visible; }
+      #print-img {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        max-width: 95%;
+        max-height: 95%;
+        object-fit: contain;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+  <input type="file" id="upload-input" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+
+  <!-- ================= HOME VIEW ================= -->
+  <div id="home-view">
+    <header class="home-header">
+      <div class="wrap">
+        <div class="brand-bar">
+          <div class="brand">
+            <div class="brand-badge">🎨</div>
+            <div>
+              <h1>ColourPop Studio</h1>
+              <p>Safe Kids Online Colouring Book</p>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button class="play-btn" id="btn-random" type="button">🎲 Surprise Me!</button>
+            <button class="play-btn alt" id="btn-upload" type="button">📤 Upload Drawing</button>
+          </div>
+        </div>
+        <div class="hero-sub">
+          <h2>Pick a drawing and start painting!</h2>
+          <p>Click any picture to open the full-screen colouring studio. Use the magic paint bucket, brush, pencil, or eraser — the black lines stay protected!</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap home-main">
+      <!-- Recently Coloured -->
+      <section class="section-card" id="recent-section" style="display:none;">
+        <h3 class="section-title">🕒 Recently Coloured</h3>
+        <div class="gallery-grid" id="recent-grid"></div>
+      </section>
+
+      <!-- Categories + Gallery -->
+      <section class="section-card">
+        <h3 class="section-title">🌈 Choose a Category</h3>
+        <div class="cat-bar" id="cat-bar"></div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </section>
+
+      <!-- Beginner Tips -->
+      <section class="section-card">
+        <h3 class="section-title">💡 Colouring Tips for Kids</h3>
+        <div class="tips-grid">
+          <div class="tip-box">
+            <div class="tip-icon">🪣</div>
+            <div><h4>Try the Paint Bucket</h4><p>Tap inside any closed shape to fill it cleanly in one click without going outside the lines!</p></div>
+          </div>
+          <div class="tip-box">
+            <div class="tip-icon">🔍</div>
+            <div><h4>Zoom In for Tiny Spots</h4><p>Use the + button to zoom in on small stars, eyes, and petals so your brush feels easy to control.</p></div>
+          </div>
+          <div class="tip-box">
+            <div class="tip-icon">↩️</div>
+            <div><h4>Mistakes Are Fun!</h4><p>Press Undo anytime to try a brand-new colour combo. Nothing is ever ruined.</p></div>
+          </div>
+          <div class="tip-box">
+            <div class="tip-icon">💾</div>
+            <div><h4>Save or Print Your Art</h4><p>Download your masterpiece as a PNG or print it out to hang on the fridge!</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= FULLSCREEN COLOURING EDITOR ================= -->
+  <div id="editor-view">
+    <div class="editor-top">
+      <div class="editor-top-left">
+        <button class="ed-btn" id="btn-back" type="button">← <span class="lbl-hide">Gallery</span></button>
+        <span class="editor-title" id="editor-title">Happy Cat</span>
+      </div>
+      <div class="editor-top-right">
+        <button class="ed-btn" id="btn-undo" type="button" title="Undo">↩ <span class="lbl-hide">Undo</span></button>
+        <button class="ed-btn" id="btn-redo" type="button" title="Redo">↪ <span class="lbl-hide">Redo</span></button>
+        <button class="ed-btn" id="btn-peek" type="button" title="Show Original Line Drawing">👁 <span class="lbl-hide">Original</span></button>
+        <button class="ed-btn" id="btn-fullscreen" type="button" title="Fullscreen">⛶ <span class="lbl-hide">Full</span></button>
+        <button class="ed-btn warn" id="btn-clear" type="button" title="Clear Drawing">🗑 <span class="lbl-hide">Reset</span></button>
+        <button class="ed-btn" id="btn-print" type="button" title="Print">🖨 <span class="lbl-hide">Print</span></button>
+        <button class="ed-btn save" id="btn-save" type="button">💾 Save PNG</button>
+      </div>
+    </div>
+
+    <div class="editor-body">
+      <!-- Tools Panel -->
+      <aside class="tools-panel">
+        <div>
+          <div class="panel-label">Tools</div>
+          <div class="tool-grid">
+            <button class="tool-btn active" data-tool="bucket" type="button"><span class="ico">🪣</span><span>Fill</span></button>
+            <button class="tool-btn" data-tool="brush" type="button"><span class="ico">🖌️</span><span>Brush</span></button>
+            <button class="tool-btn" data-tool="pencil" type="button"><span class="ico">✏️</span><span>Pencil</span></button>
+            <button class="tool-btn" data-tool="eraser" type="button"><span class="ico">🧽</span><span>Eraser</span></button>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel-label">Colours</div>
+          <div class="swatch-grid" id="swatch-grid"></div>
+          <label class="custom-color-row">
+            <span>Custom Colour</span>
+            <input type="color" id="custom-color" value="#ff5fa2" />
+          </label>
+        </div>
+
+        <div>
+          <div class="panel-label">Brush Size: <span id="size-label">16</span>px</div>
+          <div class="size-row">
+            <input type="range" id="size-slider" min="4" max="48" value="16" />
+            <div class="size-preview-wrap"><div class="size-dot" id="size-dot" style="width:16px;height:16px;"></div></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel-label">Zoom (<span id="zoom-label">100%</span>)</div>
+          <div class="zoom-row">
+            <button class="mini-btn" id="btn-zoom-out" type="button">−</button>
+            <button class="mini-btn" id="btn-zoom-fit" type="button">Fit</button>
+            <button class="mini-btn" id="btn-zoom-in" type="button">+</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Dual-layer Protected Canvas Stage -->
+      <div class="canvas-stage" id="canvas-stage">
+        <div class="canvas-frame" id="canvas-frame" style="width:800px;height:600px;">
+          <canvas id="paint-canvas" width="800" height="600"></canvas>
+          <canvas id="line-canvas" width="800" height="600"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear Confirmation Modal -->
+  <div class="modal-bg" id="confirm-modal">
+    <div class="modal-card">
+      <h3>Start Over?</h3>
+      <p>This will clear all colours on this drawing so you can paint it fresh!</p>
+      <div class="modal-btns">
+        <button class="play-btn alt" id="confirm-cancel" type="button">Keep Colours</button>
+        <button class="play-btn" style="background:#ff6b6b;color:#fff;box-shadow:0 4px 0 #c92a2a;" id="confirm-yes" type="button">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast">Saved! Great job!</div>
+  <img id="print-img" alt="Printable Artwork" style="display:none;" />
+
+  <script>
+    (() => {
+      'use strict';
+
+      // =====================================================================
+      // 1. CATEGORIES & 30 ORIGINAL THICK-OUTLINE COLOURING PAGES (SVG)
+      // =====================================================================
+      const CATEGORIES = [
+        { id: 'all',       name: 'All Drawings',           icon: '✨' },
+        { id: 'animals',   name: 'Animals',                icon: '🐱' },
+        { id: 'dinos',     name: 'Dinosaurs',              icon: '🦕' },
+        { id: 'vehicles',  name: 'Cars & Vehicles',        icon: '🚗' },
+        { id: 'princess',  name: 'Princesses & Fairies',   icon: '👑' },
+        { id: 'nature',    name: 'Nature & Flowers',       icon: '🌻' },
+        { id: 'sea',       name: 'Birds & Sea Animals',    icon: '🐠' },
+        { id: 'space',     name: 'Space & Rockets',        icon: '🚀' },
+        { id: 'food',      name: 'Food & Fruits',          icon: '🍦' },
+        { id: 'cartoon',   name: 'Cute Characters',        icon: '🤖' },
+        { id: 'festivals', name: 'Festivals & Holidays',   icon: '🎉' }
+      ];
+
+      function wrapSvg(body) {
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+          <rect width="800" height="600" fill="#FFFFFF"/>
+          <g fill="#FFFFFF" stroke="#000000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">${body}</g>
+        </svg>`;
+      }
+
+      const DRAWINGS = [
+        // 1. Animals (3)
+        { id: 'cat', name: 'Happy Cat', cat: 'animals', svg: wrapSvg(`
+          <ellipse cx="400" cy="400" rx="120" ry="110"/>
+          <circle cx="400" cy="230" r="105"/>
+          <polygon points="315,165 305,85 370,140"/>
+          <polygon points="485,165 495,85 430,140"/>
+          <circle cx="360" cy="220" r="16" fill="#000"/><circle cx="440" cy="220" r="16" fill="#000"/>
+          <polygon points="390,250 410,250 400,266"/>
+          <path d="M365,280 Q400,310 435,280" fill="none"/>
+          <path d="M320,245 L250,235 M320,260 L250,268 M480,245 L550,235 M480,260 L550,268" fill="none"/>
+          <ellipse cx="400" cy="410" rx="68" ry="62"/>
+          <ellipse cx="340" cy="505" rx="34" ry="22"/><ellipse cx="460" cy="505" rx="34" ry="22"/>
+          <path d="M510,430 Q620,390 595,290 Q575,270 560,295 Q575,370 500,400 Z"/>
+          <circle cx="400" cy="336" r="18"/>
+        `)},
+        { id: 'puppy', name: 'Friendly Puppy', cat: 'animals', svg: wrapSvg(`
+          <ellipse cx="400" cy="415" rx="125" ry="105"/>
+          <ellipse cx="275" cy="245" rx="45" ry="95" transform="rotate(14 275 245)"/>
+          <ellipse cx="525" cy="245" rx="45" ry="95" transform="rotate(-14 525 245)"/>
+          <circle cx="400" cy="225" r="110"/>
+          <ellipse cx="400" cy="272" rx="54" ry="40"/>
+          <circle cx="358" cy="205" r="15" fill="#000"/><circle cx="442" cy="205" r="15" fill="#000"/>
+          <ellipse cx="400" cy="256" rx="20" ry="14" fill="#000"/>
+          <path d="M372,285 Q400,308 428,285" fill="none"/>
+          <rect x="330" y="325" width="140" height="28" rx="14"/>
+          <circle cx="400" cy="368" r="18"/>
+          <ellipse cx="335" cy="510" rx="36" ry="22"/><ellipse cx="465" cy="510" rx="36" ry="22"/>
+          <path d="M520,425 Q605,360 580,315 Q555,345 505,395 Z"/>
+        `)},
+        { id: 'elephant', name: 'Cute Elephant', cat: 'animals', svg: wrapSvg(`
+          <ellipse cx="245" cy="255" rx="95" ry="115"/>
+          <ellipse cx="555" cy="255" rx="95" ry="115"/>
+          <ellipse cx="400" cy="425" rx="135" ry="105"/>
+          <circle cx="400" cy="245" r="115"/>
+          <path d="M370,275 Q370,405 440,420 Q475,425 468,388 Q430,382 428,275 Z"/>
+          <circle cx="355" cy="225" r="14" fill="#000"/><circle cx="445" cy="225" r="14" fill="#000"/>
+          <ellipse cx="320" cy="520" rx="38" ry="24"/><ellipse cx="480" cy="520" rx="38" ry="24"/>
+          <ellipse cx="400" cy="520" rx="34" ry="20"/>
+        `)},
+
+        // 2. Dinosaurs (3)
+        { id: 'trex', name: 'Baby T-Rex', cat: 'dinos', svg: wrapSvg(`
+          <path d="M220,380 Q130,380 110,330 Q180,330 240,340 Z"/>
+          <ellipse cx="360" cy="365" rx="115" ry="95"/>
+          <path d="M400,260 Q450,110 565,125 Q645,140 620,235 Q560,260 475,260 Z"/>
+          <ellipse cx="410" cy="380" rx="68" ry="62"/>
+          <circle cx="535" cy="175" r="14" fill="#000"/>
+          <path d="M510,222 L530,242 L550,222 L570,242 L590,222" fill="none"/>
+          <rect x="295" y="445" width="46" height="75" rx="18"/>
+          <rect x="385" y="445" width="46" height="75" rx="18"/>
+          <circle cx="330" cy="320" r="18"/><circle cx="385" cy="340" r="14"/><circle cx="290" cy="360" r="12"/>
+        `)},
+        { id: 'stego', name: 'Smiling Stego', cat: 'dinos', svg: wrapSvg(`
+          <polygon points="270,245 310,160 350,240"/>
+          <polygon points="350,225 400,130 450,225"/>
+          <polygon points="450,240 495,155 530,250"/>
+          <ellipse cx="400" cy="345" rx="185" ry="110"/>
+          <circle cx="615" cy="335" r="58"/>
+          <circle cx="630" cy="322" r="10" fill="#000"/>
+          <path d="M600,355 Q628,375 650,355" fill="none"/>
+          <path d="M225,365 L125,335 L220,405 Z"/>
+          <rect x="275" y="435" width="48" height="78" rx="18"/>
+          <rect x="360" y="440" width="48" height="78" rx="18"/>
+          <rect x="465" y="435" width="48" height="78" rx="18"/>
+          <circle cx="345" cy="330" r="22"/><circle cx="435" cy="315" r="18"/><circle cx="485" cy="365" r="16"/>
+        `)},
+        { id: 'brach', name: 'Long-Neck Dino', cat: 'dinos', svg: wrapSvg(`
+          <path d="M350,340 Q420,160 515,130 Q585,115 615,165 Q595,215 530,210 Q465,245 435,365 Z"/>
+          <ellipse cx="320" cy="390" rx="135" ry="92"/>
+          <path d="M195,415 Q115,445 85,485 Q160,480 225,450 Z"/>
+          <rect x="245" y="465" width="46" height="82" rx="18"/>
+          <rect x="355" y="465" width="46" height="82" rx="18"/>
+          <circle cx="558" cy="158" r="10" fill="#000"/>
+          <circle cx="290" cy="370" r="20"/><circle cx="360" cy="395" r="16"/><circle cx="240" cy="405" r="14"/>
+          <path d="M90,545 L710,545" fill="none"/>
+        `)},
+
+        // 3. Cars & Vehicles (3)
+        { id: 'racecar', name: 'Zoomy Race Car', cat: 'vehicles', svg: wrapSvg(`
+          <path d="M120,395 L155,305 L285,290 L345,210 L515,210 L575,295 L685,320 L685,395 Z"/>
+          <polygon points="355,228 500,228 545,292 315,292"/>
+          <rect x="125" y="255" width="60" height="40" rx="8"/>
+          <circle cx="245" cy="405" r="64"/><circle cx="245" cy="405" r="28"/>
+          <circle cx="555" cy="405" r="64"/><circle cx="555" cy="405" r="28"/>
+          <circle cx="655" cy="348" r="16"/>
+          <rect x="380" y="325" width="80" height="32" rx="8"/>
+        `)},
+        { id: 'train', name: 'Chug-Chug Train', cat: 'vehicles', svg: wrapSvg(`
+          <circle cx="595" cy="120" r="32"/><circle cx="648" cy="92" r="42"/><circle cx="705" cy="115" r="30"/>
+          <rect x="180" y="175" width="175" height="235" rx="14"/>
+          <rect x="160" y="150" width="215" height="32" rx="12"/>
+          <rect x="215" y="215" width="105" height="82" rx="10"/>
+          <rect x="355" y="255" width="265" height="155" rx="18"/>
+          <rect x="520" y="175" width="52" height="85" rx="8"/>
+          <polygon points="620,350 695,410 620,410"/>
+          <circle cx="255" cy="425" r="56"/><circle cx="255" cy="425" r="22"/>
+          <circle cx="430" cy="425" r="56"/><circle cx="430" cy="425" r="22"/>
+          <circle cx="560" cy="425" r="42"/><circle cx="560" cy="425" r="16"/>
+          <path d="M60,485 L740,485" fill="none"/>
+        `)},
+        { id: 'bus', name: 'Happy School Bus', cat: 'vehicles', svg: wrapSvg(`
+          <rect x="115" y="175" width="570" height="255" rx="28"/>
+          <rect x="148" y="210" width="100" height="92" rx="12"/>
+          <rect x="268" y="210" width="100" height="92" rx="12"/>
+          <rect x="388" y="210" width="100" height="92" rx="12"/>
+          <rect x="508" y="210" width="138" height="92" rx="12"/>
+          <rect x="115" y="325" width="570" height="34"/>
+          <circle cx="245" cy="435" r="58"/><circle cx="245" cy="435" r="24"/>
+          <circle cx="565" cy="435" r="58"/><circle cx="565" cy="435" r="24"/>
+          <circle cx="662" cy="382" r="16"/>
+        `)},
+
+        // 4. Princesses & Fairies (3)
+        { id: 'crown', name: 'Royal Crown & Wand', cat: 'princess', svg: wrapSvg(`
+          <polygon points="180,380 140,175 295,280 400,130 505,280 660,175 620,380"/>
+          <rect x="180" y="380" width="440" height="58" rx="18"/>
+          <circle cx="140" cy="160" r="22"/><circle cx="400" cy="115" r="26"/><circle cx="660" cy="160" r="22"/>
+          <circle cx="280" cy="409" r="16"/><circle cx="400" cy="409" r="20"/><circle cx="520" cy="409" r="16"/>
+          <polygon points="400,260 438,318 400,355 362,318"/>
+          <circle cx="270" cy="325" r="18"/><circle cx="530" cy="325" r="18"/>
+          <rect x="195" y="485" width="410" height="24" rx="12"/>
+          <polygon points="625,497 645,465 660,492 690,492 666,512 676,542 645,524 614,542 624,512 600,492 630,492"/>
+        `)},
+        { id: 'fairy', name: 'Fairy Wings', cat: 'princess', svg: wrapSvg(`
+          <ellipse cx="265" cy="240" rx="130" ry="105" transform="rotate(-22 265 240)"/>
+          <ellipse cx="535" cy="240" rx="130" ry="105" transform="rotate(22 535 240)"/>
+          <ellipse cx="290" cy="395" rx="95" ry="75" transform="rotate(18 290 395)"/>
+          <ellipse cx="510" cy="395" rx="95" ry="75" transform="rotate(-18 510 395)"/>
+          <ellipse cx="400" cy="315" rx="34" ry="135"/>
+          <circle cx="400" cy="165" r="38"/>
+          <circle cx="245" cy="225" r="30"/><circle cx="555" cy="225" r="30"/>
+          <circle cx="290" cy="395" r="24"/><circle cx="510" cy="395" r="24"/>
+          <path d="M375,130 Q355,85 335,88 M425,130 Q445,85 465,88" fill="none"/>
+        `)},
+        { id: 'castle', name: 'Fairytale Castle', cat: 'princess', svg: wrapSvg(`
+          <rect x="220" y="295" width="360" height="230"/>
+          <rect x="135" y="210" width="95" height="315"/>
+          <rect x="570" y="210" width="95" height="315"/>
+          <rect x="335" y="160" width="130" height="140"/>
+          <polygon points="120,215 182,110 245,215"/>
+          <polygon points="555,215 617,110 680,215"/>
+          <polygon points="315,165 400,55 485,165"/>
+          <path d="M345,525 L345,425 Q400,365 455,425 L455,525 Z"/>
+          <rect x="165" y="265" width="36" height="54" rx="18"/>
+          <rect x="599" y="265" width="36" height="54" rx="18"/>
+          <rect x="380" y="210" width="40" height="58" rx="20"/>
+          <polygon points="400,55 455,75 400,95"/>
+        `)},
+
+        // 5. Nature & Flowers (3)
+        { id: 'sunflower', name: 'Big Sunflower', cat: 'nature', svg: wrapSvg(`
+          <rect x="386" y="330" width="28" height="205" rx="12"/>
+          <ellipse cx="325" cy="430" rx="68" ry="30" transform="rotate(24 325 430)"/>
+          <ellipse cx="475" cy="430" rx="68" ry="30" transform="rotate(-24 475 430)"/>
+          <ellipse cx="400" cy="115" rx="34" ry="62"/>
+          <ellipse cx="400" cy="315" rx="34" ry="62"/>
+          <ellipse cx="295" cy="215" rx="62" ry="34"/>
+          <ellipse cx="505" cy="215" rx="62" ry="34"/>
+          <ellipse cx="326" cy="142" rx="34" ry="58" transform="rotate(-45 326 142)"/>
+          <ellipse cx="474" cy="142" rx="34" ry="58" transform="rotate(45 474 142)"/>
+          <ellipse cx="326" cy="288" rx="34" ry="58" transform="rotate(45 326 288)"/>
+          <ellipse cx="474" cy="288" rx="34" ry="58" transform="rotate(-45 474 288)"/>
+          <circle cx="400" cy="215" r="72"/>
+          <circle cx="378" cy="204" r="9" fill="#000"/><circle cx="422" cy="204" r="9" fill="#000"/>
+          <path d="M372,232 Q400,256 428,232" fill="none"/>
+        `)},
+        { id: 'tree', name: 'Smiling Tree', cat: 'nature', svg: wrapSvg(`
+          <rect x="355" y="340" width="90" height="190" rx="22"/>
+          <circle cx="400" cy="210" r="105"/>
+          <circle cx="305" cy="255" r="82"/>
+          <circle cx="495" cy="255" r="82"/>
+          <circle cx="350" cy="155" r="68"/>
+          <circle cx="450" cy="155" r="68"/>
+          <circle cx="355" cy="225" r="18"/><circle cx="465" cy="200" r="18"/>
+          <circle cx="320" cy="270" r="16"/><circle cx="485" cy="275" r="16"/>
+          <path d="M120,530 L680,530" fill="none"/>
+        `)},
+        { id: 'rainbow', name: 'Rainbow & Clouds', cat: 'nature', svg: wrapSvg(`
+          <path d="M130,440 A270,270 0 0,1 670,440 L620,440 A220,220 0 0,0 180,440 Z"/>
+          <path d="M180,440 A220,220 0 0,1 620,440 L570,440 A170,170 0 0,0 230,440 Z"/>
+          <path d="M230,440 A170,170 0 0,1 570,440 L520,440 A120,120 0 0,0 280,440 Z"/>
+          <path d="M280,440 A120,120 0 0,1 520,440 L470,440 A70,70 0 0,0 330,440 Z"/>
+          <circle cx="155" cy="445" r="55"/><circle cx="215" cy="465" r="45"/><circle cx="110" cy="465" r="40"/>
+          <circle cx="645" cy="445" r="55"/><circle cx="585" cy="465" r="45"/><circle cx="690" cy="465" r="40"/>
+          <circle cx="400" cy="110" r="42"/>
+        `)},
+
+        // 6. Birds & Sea Animals (3)
+        { id: 'fish', name: 'Happy Fish', cat: 'sea', svg: wrapSvg(`
+          <polygon points="180,310 75,215 110,310 75,405"/>
+          <ellipse cx="405" cy="310" rx="225" ry="135"/>
+          <path d="M315,180 Q380,95 455,182 Z"/>
+          <path d="M350,438 Q400,505 450,435 Z"/>
+          <path d="M495,205 Q465,310 495,415" fill="none"/>
+          <circle cx="555" cy="275" r="22"/><circle cx="560" cy="275" r="10" fill="#000"/>
+          <path d="M585,335 Q555,355 535,342" fill="none"/>
+          <ellipse cx="385" cy="325" rx="45" ry="26"/>
+          <circle cx="685" cy="220" r="22"/><circle cx="715" cy="160" r="16"/><circle cx="660" cy="135" r="12"/>
+        `)},
+        { id: 'penguin', name: 'Cute Penguin', cat: 'sea', svg: wrapSvg(`
+          <ellipse cx="400" cy="335" rx="140" ry="190"/>
+          <ellipse cx="245" cy="340" rx="38" ry="105" transform="rotate(24 245 340)"/>
+          <ellipse cx="555" cy="340" rx="38" ry="105" transform="rotate(-24 555 340)"/>
+          <ellipse cx="400" cy="365" rx="95" ry="135"/>
+          <circle cx="355" cy="215" r="16" fill="#000"/><circle cx="445" cy="215" r="16" fill="#000"/>
+          <polygon points="370,248 430,248 400,295"/>
+          <ellipse cx="335" cy="522" rx="46" ry="22"/><ellipse cx="465" cy="522" rx="46" ry="22"/>
+          <rect x="305" y="295" width="190" height="32" rx="16"/>
+        `)},
+        { id: 'octopus', name: 'Gentle Octopus', cat: 'sea', svg: wrapSvg(`
+          <ellipse cx="215" cy="435" rx="32" ry="75" transform="rotate(42 215 435)"/>
+          <ellipse cx="290" cy="465" rx="32" ry="75" transform="rotate(20 290 465)"/>
+          <ellipse cx="400" cy="480" rx="32" ry="70"/>
+          <ellipse cx="510" cy="465" rx="32" ry="75" transform="rotate(-20 510 465)"/>
+          <ellipse cx="585" cy="435" rx="32" ry="75" transform="rotate(-42 585 435)"/>
+          <circle cx="400" cy="260" r="145"/>
+          <circle cx="345" cy="255" r="24"/><circle cx="345" cy="255" r="11" fill="#000"/>
+          <circle cx="455" cy="255" r="24"/><circle cx="455" cy="255" r="11" fill="#000"/>
+          <path d="M360,315 Q400,348 440,315" fill="none"/>
+          <circle cx="320" cy="180" r="20"/><circle cx="480" cy="185" r="16"/><circle cx="400" cy="150" r="14"/>
+        `)},
+
+        // 7. Space & Rockets (3)
+        { id: 'rocket', name: 'Blast-Off Rocket', cat: 'space', svg: wrapSvg(`
+          <polygon points="335,445 465,445 400,555"/>
+          <polygon points="300,365 215,455 320,445"/>
+          <polygon points="500,365 585,455 480,445"/>
+          <path d="M300,445 L300,220 Q400,65 500,220 L500,445 Z"/>
+          <path d="M312,190 L488,190" fill="none"/>
+          <circle cx="400" cy="280" r="52"/><circle cx="400" cy="280" r="34"/>
+          <circle cx="400" cy="380" r="24"/>
+          <circle cx="170" cy="160" r="26"/><circle cx="645" cy="210" r="32"/><circle cx="165" cy="310" r="16"/>
+        `)},
+        { id: 'moon', name: 'Smiling Moon & Stars', cat: 'space', svg: wrapSvg(`
+          <circle cx="395" cy="300" r="165"/>
+          <circle cx="340" cy="275" r="18" fill="#000"/><circle cx="450" cy="275" r="18" fill="#000"/>
+          <path d="M345,340 Q395,385 445,340" fill="none"/>
+          <circle cx="305" cy="220" r="22"/><circle cx="495" cy="375" r="26"/><circle cx="485" cy="200" r="16"/>
+          <polygon points="150,150 172,192 218,198 184,230 192,276 150,254 108,276 116,230 82,198 128,192"/>
+          <polygon points="650,280 668,314 706,320 678,346 684,384 650,366 616,384 622,346 594,320 632,314"/>
+        `)},
+        { id: 'ufo', name: 'Friendly UFO', cat: 'space', svg: wrapSvg(`
+          <path d="M275,275 A125,115 0 0,1 525,275 Z"/>
+          <ellipse cx="400" cy="305" rx="265" ry="72"/>
+          <circle cx="240" cy="305" r="22"/><circle cx="345" cy="322" r="22"/><circle cx="455" cy="322" r="22"/><circle cx="560" cy="305" r="22"/>
+          <polygon points="325,375 475,375 555,545 245,545"/>
+          <circle cx="400" cy="225" r="32"/>
+          <circle cx="388" cy="220" r="6" fill="#000"/><circle cx="412" cy="220" r="6" fill="#000"/>
+        `)},
+
+        // 8. Food & Fruits (3)
+        { id: 'icecream', name: 'Ice Cream Cone', cat: 'food', svg: wrapSvg(`
+          <polygon points="285,295 515,295 400,545"/>
+          <circle cx="400" cy="145" r="68"/>
+          <circle cx="335" cy="245" r="78"/>
+          <circle cx="465" cy="245" r="78"/>
+          <circle cx="400" cy="68" r="24"/>
+          <path d="M325,355 L475,355 M350,415 L450,415 M374,475 L426,475" fill="none"/>
+        `)},
+        { id: 'apple', name: 'Juicy Apple', cat: 'food', svg: wrapSvg(`
+          <rect x="386" y="95" width="28" height="82" rx="12"/>
+          <ellipse cx="465" cy="125" rx="68" ry="30" transform="rotate(-24 465 125)"/>
+          <circle cx="328" cy="325" r="145"/><circle cx="472" cy="325" r="145"/>
+          <path d="M320,275 A80,80 0 0,0 275,340" fill="none"/>
+          <circle cx="355" cy="325" r="14" fill="#000"/><circle cx="445" cy="325" r="14" fill="#000"/>
+          <path d="M365,375 Q400,408 435,375" fill="none"/>
+        `)},
+        { id: 'cupcake', name: 'Yummy Cupcake', cat: 'food', svg: wrapSvg(`
+          <polygon points="240,325 560,325 500,525 300,525"/>
+          <ellipse cx="400" cy="300" rx="175" ry="62"/>
+          <ellipse cx="400" cy="230" rx="125" ry="54"/>
+          <ellipse cx="400" cy="168" rx="75" ry="42"/>
+          <circle cx="400" cy="108" r="28"/>
+          <path d="M315,325 L340,525 M400,325 L400,525 M485,325 L460,525" fill="none"/>
+          <circle cx="315" cy="285" r="12"/><circle cx="485" cy="285" r="12"/><circle cx="400" cy="235" r="12"/>
+        `)},
+
+        // 9. Cute Cartoon Characters (3)
+        { id: 'robot', name: 'Friendly Robot', cat: 'cartoon', svg: wrapSvg(`
+          <rect x="392" y="68" width="16" height="58" rx="8"/><circle cx="400" cy="58" r="20"/>
+          <rect x="275" y="125" width="250" height="150" rx="28"/>
+          <circle cx="345" cy="195" r="26"/><circle cx="345" cy="195" r="10" fill="#000"/>
+          <circle cx="455" cy="195" r="26"/><circle cx="455" cy="195" r="10" fill="#000"/>
+          <rect x="340" y="238" width="120" height="18" rx="9"/>
+          <rect x="255" y="295" width="290" height="195" rx="28"/>
+          <rect x="320" y="340" width="160" height="90" rx="16"/>
+          <circle cx="360" cy="385" r="18"/><circle cx="440" cy="385" r="18"/>
+          <rect x="175" y="315" width="76" height="36" rx="18"/>
+          <rect x="549" y="315" width="76" height="36" rx="18"/>
+          <rect x="310" y="492" width="60" height="68" rx="16"/>
+          <rect x="430" y="492" width="60" height="68" rx="16"/>
+        `)},
+        { id: 'starbuddy', name: 'Smiling Star', cat: 'cartoon', svg: wrapSvg(`
+          <polygon points="400,65 468,215 635,235 510,348 545,512 400,432 255,512 290,348 165,235 332,215"/>
+          <circle cx="350" cy="285" r="18" fill="#000"/><circle cx="450" cy="285" r="18" fill="#000"/>
+          <path d="M350,345 Q400,388 450,345" fill="none"/>
+          <circle cx="315" cy="328" r="18"/><circle cx="485" cy="328" r="18"/>
+        `)},
+        { id: 'teddy', name: 'Happy Teddy', cat: 'cartoon', svg: wrapSvg(`
+          <circle cx="290" cy="145" r="52"/><circle cx="510" cy="145" r="52"/>
+          <circle cx="290" cy="145" r="26"/><circle cx="510" cy="145" r="26"/>
+          <ellipse cx="400" cy="405" rx="125" ry="120"/>
+          <ellipse cx="400" cy="415" rx="75" ry="70"/>
+          <circle cx="255" cy="380" r="46"/><circle cx="545" cy="380" r="46"/>
+          <ellipse cx="325" cy="518" rx="46" ry="34"/><ellipse cx="475" cy="518" rx="46" ry="34"/>
+          <circle cx="400" cy="235" r="110"/>
+          <ellipse cx="400" cy="272" rx="48" ry="38"/>
+          <circle cx="355" cy="215" r="14" fill="#000"/><circle cx="445" cy="215" r="14" fill="#000"/>
+          <ellipse cx="400" cy="258" rx="18" ry="12" fill="#000"/>
+          <path d="M376,285 Q400,304 424,285" fill="none"/>
+        `)},
+
+        // 10. Festivals & Holidays (3)
+        { id: 'gift', name: 'Surprise Gift Box', cat: 'festivals', svg: wrapSvg(`
+          <rect x="210" y="265" width="380" height="255" rx="18"/>
+          <rect x="180" y="205" width="440" height="75" rx="16"/>
+          <rect x="368" y="205" width="64" height="315"/>
+          <rect x="210" y="365" width="380" height="52"/>
+          <ellipse cx="325" cy="155" rx="78" ry="44" transform="rotate(-18 325 155)"/>
+          <ellipse cx="475" cy="155" rx="78" ry="44" transform="rotate(18 475 155)"/>
+          <circle cx="400" cy="185" r="32"/>
+        `)},
+        { id: 'balloons', name: 'Party Balloons', cat: 'festivals', svg: wrapSvg(`
+          <path d="M270,340 Q320,440 390,540 M400,290 L400,540 M530,340 Q480,440 410,540" fill="none"/>
+          <ellipse cx="265" cy="245" rx="82" ry="102"/>
+          <ellipse cx="535" cy="245" rx="82" ry="102"/>
+          <ellipse cx="400" cy="185" rx="92" ry="112"/>
+          <polygon points="386,296 414,296 400,316"/>
+          <polygon points="251,346 279,346 265,366"/>
+          <polygon points="521,346 549,346 535,366"/>
+          <circle cx="365" cy="150" r="18"/><circle cx="235" cy="210" r="14"/><circle cx="505" cy="210" r="14"/>
+        `)},
+        { id: 'diya', name: 'Festive Diya Lamp', cat: 'festivals', svg: wrapSvg(`
+          <path d="M400,90 Q465,195 400,255 Q335,195 400,90 Z"/>
+          <path d="M400,145 Q432,205 400,238 Q368,205 400,145 Z"/>
+          <path d="M135,320 Q400,270 665,320 Q605,495 400,495 Q195,495 135,320 Z"/>
+          <circle cx="285" cy="395" r="24"/><circle cx="400" cy="405" r="30"/><circle cx="515" cy="395" r="24"/>
+          <path d="M210,335 Q400,365 590,335" fill="none"/>
+        `)}
+      ];
+
+      const PALETTE = [
+        '#ff3b30', '#ff5fa2', '#ff8f32', '#ffd43b', '#ffe066',
+        '#2ed573', '#00b894', '#16b8ff', '#2d9cff', '#4c6ef5',
+        '#8c52ff', '#be4bdb', '#a0522d', '#d2a679', '#f8d5b8',
+        '#ffffff', '#ced4da', '#6c757d', '#2b2d42', '#111111'
+      ];
+
+      // =====================================================================
+      // 2. STATE & DOM
+      // =====================================================================
+      const homeView = document.getElementById('home-view');
+      const editorView = document.getElementById('editor-view');
+      const catBar = document.getElementById('cat-bar');
+      const galleryGrid = document.getElementById('gallery-grid');
+      const recentSection = document.getElementById('recent-section');
+      const recentGrid = document.getElementById('recent-grid');
+      const editorTitle = document.getElementById('editor-title');
+      const canvasStage = document.getElementById('canvas-stage');
+      const canvasFrame = document.getElementById('canvas-frame');
+      const paintCanvas = document.getElementById('paint-canvas');
+      const lineCanvas = document.getElementById('line-canvas');
+      const paintCtx = paintCanvas.getContext('2d', { willReadFrequently: true });
+      const lineCtx = lineCanvas.getContext('2d', { willReadFrequently: true });
+      const swatchGrid = document.getElementById('swatch-grid');
+      const customColor = document.getElementById('custom-color');
+      const sizeSlider = document.getElementById('size-slider');
+      const sizeLabel = document.getElementById('size-label');
+      const sizeDot = document.getElementById('size-dot');
+      const zoomLabel = document.getElementById('zoom-label');
+      const toastEl = document.getElementById('toast');
+      const confirmModal = document.getElementById('confirm-modal');
+      const uploadInput = document.getElementById('upload-input');
+
+      const CANVAS_W = 800;
+      const CANVAS_H = 600;
+
+      let activeCategory = 'all';
+      let currentDrawing = null;
+      let activeTool = 'bucket'; // bucket | brush | pencil | eraser
+      let activeColor = '#ff5fa2';
+      let brushSize = 16;
+      let zoom = 1;
+      let isDrawing = false;
+      let lastPt = null;
+      let peekOriginal = false;
+
+      // Undo / Redo stacks (ImageData snapshots)
+      let undoStack = [];
+      let redoStack = [];
+      const MAX_HISTORY = 24;
+
+      // Cached line mask (1 = black outline boundary, 0 = paintable interior)
+      let lineMask = new Uint8Array(CANVAS_W * CANVAS_H);
+
+      // =====================================================================
+      // 3. HOME GALLERY & RECENTLY COLOURED
+      // =====================================================================
+      function renderCategories() {
+        catBar.innerHTML = '';
+        CATEGORIES.forEach(c => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'cat-pill' + (activeCategory === c.id ? ' active' : '');
+          b.textContent = `${c.icon} ${c.name}`;
+          b.addEventListener('click', () => {
+            activeCategory = c.id;
+            renderCategories();
+            renderGallery();
+          });
+          catBar.appendChild(b);
+        });
+      }
+
+      function renderGallery() {
+        galleryGrid.innerHTML = '';
+        const list = activeCategory === 'all' ? DRAWINGS : DRAWINGS.filter(d => d.cat === activeCategory);
+        list.forEach(d => {
+          const catInfo = CATEGORIES.find(c => c.id === d.cat);
+          const card = document.createElement('div');
+          card.className = 'art-card';
+          card.innerHTML = `
+            <div class="art-thumb">${d.svg}</div>
+            <div class="art-info">
+              <span class="art-cat">${catInfo ? catInfo.name : d.cat}</span>
+              <span class="art-name">${d.name}</span>
+            </div>
+          `;
+          card.addEventListener('click', () => openDrawing(d));
+          galleryGrid.appendChild(card);
+        });
+      }
+
+      function getRecent() {
+        try {
+          return JSON.parse(localStorage.getItem('colourpop_recent') || '[]');
+        } catch (_) { return []; }
+      }
+
+      function saveRecent(id, name, dataUrl) {
+        try {
+          let list = getRecent().filter(r => r.id !== id);
+          list.unshift({ id, name, thumb: dataUrl });
+          list = list.slice(0, 4);
+          localStorage.setItem('colourpop_recent', JSON.stringify(list));
+          renderRecent();
+        } catch (_) {}
+      }
+
+      function renderRecent() {
+        const list = getRecent();
+        if (!list.length) {
+          recentSection.style.display = 'none';
+          return;
+        }
+        recentSection.style.display = '';
+        recentGrid.innerHTML = '';
+        list.forEach(r => {
+          const card = document.createElement('div');
+          card.className = 'art-card';
+          card.innerHTML = `
+            <div class="art-thumb"><img src="${r.thumb}" alt="${r.name}"/></div>
+            <div class="art-info">
+              <span class="art-cat">Continue</span>
+              <span class="art-name">${r.name}</span>
+            </div>
+          `;
+          card.addEventListener('click', () => {
+            const found = DRAWINGS.find(d => d.id === r.id);
+            if (found) openDrawing(found);
+          });
+          recentGrid.appendChild(card);
+        });
+      }
+
+      // =====================================================================
+      // 4. PROTECTED DUAL-LAYER LINE ART LOADER
+      // =====================================================================
+      function openDrawing(drawing, customImgUrl = null) {
+        currentDrawing = drawing;
+        editorTitle.textContent = drawing.name;
+        undoStack = [];
+        redoStack = [];
+        peekOriginal = false;
+        document.getElementById('btn-peek').classList.remove('active-peek');
+
+        // Clear paint layer to pure white
+        paintCtx.globalCompositeOperation = 'source-over';
+        paintCtx.fillStyle = '#FFFFFF';
+        paintCtx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+        lineCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+
+        const img = new Image();
+        img.onload = () => {
+          // Fit line art inside 800x600 cleanly
+          const tmp = document.createElement('canvas');
+          tmp.width = CANVAS_W;
+          tmp.height = CANVAS_H;
+          const tctx = tmp.getContext('2d');
+          tctx.fillStyle = '#FFFFFF';
+          tctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+          const scale = Math.min(CANVAS_W / img.width, CANVAS_H / img.height);
+          const dw = img.width * scale;
+          const dh = img.height * scale;
+          const dx = (CANVAS_W - dw) / 2;
+          const dy = (CANVAS_H - dh) / 2;
+          tctx.drawImage(img, dx, dy, dw, dh);
+
+          // Convert dark pixels to protected transparent-background black line layer + flood-fill boundary mask
+          const srcData = tctx.getImageData(0, 0, CANVAS_W, CANVAS_H);
+          const outData = lineCtx.createImageData(CANVAS_W, CANVAS_H);
+          const d = srcData.data;
+          const o = outData.data;
+          lineMask = new Uint8Array(CANVAS_W * CANVAS_H);
+
+          for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+            const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+            if (lum < 210) {
+              // Outline pixel — lock on top layer!
+              const alpha = lum < 120 ? 255 : Math.round(((210 - lum) / 90) * 255);
+              o[i] = 16;
+              o[i + 1] = 20;
+              o[i + 2] = 30;
+              o[i + 3] = alpha;
+              if (lum < 190) lineMask[p] = 1;
+            }
+          }
+          lineCtx.putImageData(outData, 0, 0);
+          pushUndo();
+        };
+
+        if (customImgUrl) {
+          img.src = customImgUrl;
+        } else {
+          const blob = new Blob([drawing.svg], { type: 'image/svg+xml;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          img.src = url;
+          img.addEventListener('load', () => URL.revokeObjectURL(url), { once: true });
+        }
+
+        homeView.style.display = 'none';
+        editorView.classList.add('open');
+        document.body.classList.add('editor-open');
+        fitCanvasToStage();
+      }
+
+      function closeEditor() {
+        editorView.classList.remove('open');
+        document.body.classList.remove('editor-open');
+        homeView.style.display = '';
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      function fitCanvasToStage() {
+        const pad = 28;
+        const sw = Math.max(200, canvasStage.clientWidth - pad);
+        const sh = Math.max(180, canvasStage.clientHeight - pad);
+        const scale = Math.min(sw / CANVAS_W, sh / CANVAS_H, 1.35);
+        zoom = Math.max(0.3, scale);
+        applyZoom();
+      }
+
+      function applyZoom() {
+        canvasFrame.style.width = `${Math.round(CANVAS_W * zoom)}px`;
+        canvasFrame.style.height = `${Math.round(CANVAS_H * zoom)}px`;
+        zoomLabel.textContent = `${Math.round(zoom * 100)}%`;
+      }
+
+      // =====================================================================
+      // 5. UNDO / REDO
+      // =====================================================================
+      function pushUndo() {
+        try {
+          undoStack.push(paintCtx.getImageData(0, 0, CANVAS_W, CANVAS_H));
+          if (undoStack.length > MAX_HISTORY) undoStack.shift();
+          redoStack = [];
+        } catch (_) {}
+      }
+
+      function undo() {
+        if (undoStack.length <= 1) return;
+        const cur = undoStack.pop();
+        redoStack.push(cur);
+        const prev = undoStack[undoStack.length - 1];
+        paintCtx.putImageData(prev, 0, 0);
+      }
+
+      function redo() {
+        if (!redoStack.length) return;
+        const next = redoStack.pop();
+        undoStack.push(next);
+        paintCtx.putImageData(next, 0, 0);
+      }
+
+      // =====================================================================
+      // 6. SMART ANTI-LEAK FLOOD FILL (SCANLINE + 1PX UNDER-OUTLINE BLEED)
+      // =====================================================================
+      function hexToRgb(hex) {
+        const h = hex.replace('#', '');
+        const num = parseInt(h, 16);
+        return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+      }
+
+      function floodFill(startX, startY, fillHex) {
+        const x0 = Math.max(0, Math.min(CANVAS_W - 1, Math.floor(startX)));
+        const y0 = Math.max(0, Math.min(CANVAS_H - 1, Math.floor(startY)));
+        const startIdx = y0 * CANVAS_W + x0;
+        if (lineMask[startIdx] === 1) return; // clicked directly on black outline
+
+        const imgData = paintCtx.getImageData(0, 0, CANVAS_W, CANVAS_H);
+        const data = imgData.data;
+        const fill = hexToRgb(fillHex);
+
+        const sOff = startIdx * 4;
+        const tr = data[sOff], tg = data[sOff + 1], tb = data[sOff + 2];
+        if (tr === fill.r && tg === fill.g && tb === fill.b) return;
+
+        const tolerance = 38;
+        const visited = new Uint8Array(CANVAS_W * CANVAS_H);
+        const filled = new Uint8Array(CANVAS_W * CANVAS_H);
+        const stack = [x0, y0];
+
+        function matches(px) {
+          if (visited[px] || lineMask[px] === 1) return false;
+          const o = px * 4;
+          return (
+            Math.abs(data[o] - tr) <= tolerance &&
+            Math.abs(data[o + 1] - tg) <= tolerance &&
+            Math.abs(data[o + 2] - tb) <= tolerance
+          );
+        }
+
+        while (stack.length > 0) {
+          const y = stack.pop();
+          let x = stack.pop();
+          let px = y * CANVAS_W + x;
+
+          while (x >= 0 && matches(px)) {
+            x--;
+            px--;
+          }
+          x++;
+          px++;
+
+          let spanUp = false;
+          let spanDown = false;
+
+          while (x < CANVAS_W && matches(px)) {
+            visited[px] = 1;
+            filled[px] = 1;
+            const o = px * 4;
+            data[o] = fill.r;
+            data[o + 1] = fill.g;
+            data[o + 2] = fill.b;
+            data[o + 3] = 255;
+
+            if (y > 0) {
+              const upPx = px - CANVAS_W;
+              if (matches(upPx)) {
+                if (!spanUp) { stack.push(x, y - 1); spanUp = true; }
+              } else { spanUp = false; }
+            }
+            if (y < CANVAS_H - 1) {
+              const dnPx = px + CANVAS_W;
+              if (matches(dnPx)) {
+                if (!spanDown) { stack.push(x, y + 1); spanDown = true; }
+              } else { spanDown = false; }
+            }
+            x++;
+            px++;
+          }
+        }
+
+        // 1px soft bleed under black outlines so there are zero ugly white anti-aliasing halos!
+        for (let y = 1; y < CANVAS_H - 1; y++) {
+          for (let x = 1; x < CANVAS_W - 1; x++) {
+            const p = y * CANVAS_W + x;
+            if (lineMask[p] === 1) {
+              if (filled[p - 1] || filled[p + 1] || filled[p - CANVAS_W] || filled[p + CANVAS_W]) {
+                const o = p * 4;
+                data[o] = fill.r;
+                data[o + 1] = fill.g;
+                data[o + 2] = fill.b;
+                data[o + 3] = 255;
+              }
+            }
+          }
+        }
+
+        paintCtx.putImageData(imgData, 0, 0);
+        pushUndo();
+      }
+
+      // =====================================================================
+      // 7. POINTER DRAWING (MOUSE, TOUCH & STYLUS)
+      // =====================================================================
+      function getCanvasPoint(e) {
+        const rect = paintCanvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - rect.left) / rect.width) * CANVAS_W,
+          y: ((e.clientY - rect.top) / rect.height) * CANVAS_H
+        };
+      }
+
+      function drawStroke(from, to) {
+        paintCtx.lineCap = 'round';
+        paintCtx.lineJoin = 'round';
+        if (activeTool === 'eraser') {
+          paintCtx.strokeStyle = '#FFFFFF';
+          paintCtx.lineWidth = brushSize * 1.3;
+          paintCtx.globalAlpha = 1.0;
+        } else if (activeTool === 'pencil') {
+          paintCtx.strokeStyle = activeColor;
+          paintCtx.lineWidth = Math.max(2, brushSize * 0.42);
+          paintCtx.globalAlpha = 0.85;
+        } else {
+          paintCtx.strokeStyle = activeColor;
+          paintCtx.lineWidth = brushSize;
+          paintCtx.globalAlpha = 1.0;
+        }
+        paintCtx.beginPath();
+        paintCtx.moveTo(from.x, from.y);
+        paintCtx.lineTo(to.x, to.y);
+        paintCtx.stroke();
+        paintCtx.globalAlpha = 1.0;
+      }
+
+      paintCanvas.addEventListener('pointerdown', (e) => {
+        if (peekOriginal) return;
+        e.preventDefault();
+        paintCanvas.setPointerCapture(e.pointerId);
+        const pt = getCanvasPoint(e);
+        if (activeTool === 'bucket') {
+          floodFill(pt.x, pt.y, activeColor);
+          return;
+        }
+        isDrawing = true;
+        lastPt = pt;
+        drawStroke(pt, { x: pt.x + 0.1, y: pt.y + 0.1 });
+      });
+
+      paintCanvas.addEventListener('pointermove', (e) => {
+        if (!isDrawing || peekOriginal) return;
+        e.preventDefault();
+        const pt = getCanvasPoint(e);
+        drawStroke(lastPt, pt);
+        lastPt = pt;
+      });
+
+      function endStroke() {
+        if (!isDrawing) return;
+        isDrawing = false;
+        lastPt = null;
+        pushUndo();
+      }
+
+      paintCanvas.addEventListener('pointerup', endStroke);
+      paintCanvas.addEventListener('pointercancel', endStroke);
+
+      // =====================================================================
+      // 8. SAVE / PRINT / CONFETTI CELEBRATION
+      // =====================================================================
+      function getMergedDataUrl() {
+        const out = document.createElement('canvas');
+        out.width = CANVAS_W;
+        out.height = CANVAS_H;
+        const octx = out.getContext('2d');
+        octx.fillStyle = '#FFFFFF';
+        octx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+        octx.drawImage(paintCanvas, 0, 0);
+        octx.drawImage(lineCanvas, 0, 0);
+        return out.toDataURL('image/png');
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastEl._t);
+        toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function launchConfetti() {
+        const cc = document.getElementById('confetti-canvas');
+        cc.width = window.innerWidth;
+        cc.height = window.innerHeight;
+        const ctx = cc.getContext('2d');
+        const cols = ['#ff5fa2', '#ffd43b', '#2ed573', '#2d9cff', '#8c52ff', '#ff8f32'];
+        const pieces = Array.from({ length: 70 }, () => ({
+          x: Math.random() * cc.width,
+          y: -20 - Math.random() * 140,
+          w: 8 + Math.random() * 8,
+          h: 6 + Math.random() * 6,
+          vy: 3 + Math.random() * 5,
+          vx: (Math.random() - 0.5) * 4,
+          rot: Math.random() * 6,
+          vr: (Math.random() - 0.5) * 0.2,
+          c: cols[Math.floor(Math.random() * cols.length)]
+        }));
+
+        let frames = 0;
+        function tick() {
+          ctx.clearRect(0, 0, cc.width, cc.height);
+          pieces.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vr;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.c;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          });
+          frames++;
+          if (frames < 110) requestAnimationFrame(tick);
+          else ctx.clearRect(0, 0, cc.width, cc.height);
+        }
+        tick();
+      }
+
+      // =====================================================================
+      // 9. INIT UI & BINDINGS
+      // =====================================================================
+      function renderPalette() {
+        swatchGrid.innerHTML = '';
+        PALETTE.forEach(hex => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'swatch' + (hex.toLowerCase() === activeColor.toLowerCase() ? ' active' : '');
+          btn.style.background = hex;
+          btn.title = hex;
+          btn.addEventListener('click', () => {
+            activeColor = hex;
+            customColor.value = hex;
+            sizeDot.style.background = hex;
+            if (activeTool === 'eraser') selectTool('bucket');
+            renderPalette();
+          });
+          swatchGrid.appendChild(btn);
+        });
+      }
+
+      function selectTool(tool) {
+        activeTool = tool;
+        document.querySelectorAll('.tool-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.tool === tool);
+        });
+      }
+
+      document.querySelectorAll('.tool-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectTool(btn.dataset.tool));
+      });
+
+      customColor.addEventListener('input', (e) => {
+        activeColor = e.target.value;
+        sizeDot.style.background = activeColor;
+        renderPalette();
+      });
+
+      sizeSlider.addEventListener('input', (e) => {
+        brushSize = parseInt(e.target.value, 10);
+        sizeLabel.textContent = brushSize;
+        sizeDot.style.width = `${Math.min(32, brushSize)}px`;
+        sizeDot.style.height = `${Math.min(32, brushSize)}px`;
+      });
+
+      document.getElementById('btn-zoom-in').addEventListener('click', () => {
+        zoom = Math.min(2.6, zoom + 0.15);
+        applyZoom();
+      });
+      document.getElementById('btn-zoom-out').addEventListener('click', () => {
+        zoom = Math.max(0.3, zoom - 0.15);
+        applyZoom();
+      });
+      document.getElementById('btn-zoom-fit').addEventListener('click', fitCanvasToStage);
+
+      document.getElementById('btn-undo').addEventListener('click', undo);
+      document.getElementById('btn-redo').addEventListener('click', redo);
+      document.getElementById('btn-back').addEventListener('click', closeEditor);
+
+      document.getElementById('btn-peek').addEventListener('click', () => {
+        peekOriginal = !peekOriginal;
+        paintCanvas.style.opacity = peekOriginal ? '0' : '1';
+        document.getElementById('btn-peek').classList.toggle('active-peek', peekOriginal);
+      });
+
+      document.getElementById('btn-fullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          editorView.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+
+      document.getElementById('btn-clear').addEventListener('click', () => confirmModal.classList.add('open'));
+      document.getElementById('confirm-cancel').addEventListener('click', () => confirmModal.classList.remove('open'));
+      document.getElementById('confirm-yes').addEventListener('click', () => {
+        paintCtx.fillStyle = '#FFFFFF';
+        paintCtx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+        pushUndo();
+        confirmModal.classList.remove('open');
+        showToast('Fresh canvas ready!');
+      });
+
+      document.getElementById('btn-save').addEventListener('click', () => {
+        const dataUrl = getMergedDataUrl();
+        const a = document.createElement('a');
+        const fname = (currentDrawing ? currentDrawing.name : 'artwork').toLowerCase().replace(/\s+/g, '_') + '.png';
+        a.download = fname;
+        a.href = dataUrl;
+        a.click();
+        if (currentDrawing) saveRecent(currentDrawing.id, currentDrawing.name, dataUrl);
+        launchConfetti();
+        showToast('Awesome! Artwork Saved! 🎉');
+      });
+
+      document.getElementById('btn-print').addEventListener('click', () => {
+        const printImg = document.getElementById('print-img');
+        printImg.src = getMergedDataUrl();
+        printImg.style.display = 'block';
+        setTimeout(() => {
+          window.print();
+          printImg.style.display = 'none';
+        }, 120);
+      });
+
+      document.getElementById('btn-random').addEventListener('click', () => {
+        const pick = DRAWINGS[Math.floor(Math.random() * DRAWINGS.length)];
+        openDrawing(pick);
+      });
+
+      document.getElementById('btn-upload').addEventListener('click', () => uploadInput.click());
+      uploadInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          openDrawing({ id: 'custom_' + Date.now(), name: file.name.replace(/\.[^/.]+$/, ''), cat: 'all' }, reader.result);
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      window.addEventListener('resize', () => {
+        if (editorView.classList.contains('open')) fitCanvasToStage();
+      });
+
+      // Boot
+      renderCategories();
+      renderGallery();
+      renderRecent();
+      renderPalette();
+    })();
+  </script>
+</body>
+</html>
